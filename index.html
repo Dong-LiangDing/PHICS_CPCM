@@ -1,0 +1,227 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PHICS for Temperature-Control Materials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient"></div>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="tag">PHICS Design Studio</p>
+        <h1>PHICS for Temperature-Control Materials</h1>
+        <p class="subtitle">
+          Multi-objective and cross-scale research and design of temperature-control materials via physics-constrained machine learning.
+        </p>
+      </div>
+      <div class="hero__panel">
+        <div class="stat">
+          <span class="stat__label">Model</span>
+          <span class="stat__value">Enhanced Causal v3.08</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Structure Inputs</span>
+          <span class="stat__value">n / Vf / t / Phase / ER</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Outputs</span>
+          <span class="stat__value">ES / TC / EC / ITR</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="tabs">
+        <button class="tab is-active" data-tab="forward">Forward</button>
+        <button class="tab" data-tab="inverse">Inverse</button>
+        <button class="tab" data-tab="insight">Model</button>
+      </section>
+
+      <section class="panel is-active" id="panel-forward">
+        <div class="panel__grid">
+          <div class="card">
+            <h2>Structure Inputs</h2>
+            <p class="muted">Enter structure features to predict performance.</p>
+            <form id="forward-form" class="form-grid">
+              <label>
+                <span>Chain Length n</span>
+                <input type="number" step="1" name="n" value="27" />
+              </label>
+              <label>
+                <span>Volume Fraction Vf</span>
+                <input type="number" step="0.001" name="Vf" value="0.08" />
+              </label>
+              <label>
+                <span>Thickness t (nm)</span>
+                <input type="number" step="1" name="t" value="60" />
+              </label>
+              <label>
+                <span>Phase</span>
+                <select name="Phase">
+                  <option value="am" selected>am</option>
+                  <option value="gamma">gamma</option>
+                  <option value="theta">theta</option>
+                  <option value="alpha">alpha</option>
+                </select>
+              </label>
+              <label>
+                <span>Electrical Resistivity ER</span>
+                <input type="number" step="0.000000000001" name="ER" value="1e-9" />
+              </label>
+              <button class="btn btn--primary" type="submit">Predict</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Predicted Performance</h2>
+            <div class="metric-grid" id="forward-metrics">
+              <div class="metric">
+                <span class="metric__label">ES (J/g)</span>
+                <span class="metric__value" data-metric="deltaH">0.00</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">TC (W/(m·K))</span>
+                <span class="metric__value" data-metric="TC">0.00</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">EC (S/m)</span>
+                <span class="metric__value" data-metric="EC">0.00</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">ITRm (m²·K/W)</span>
+                <span class="metric__value" data-metric="ITRm">0.00</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">ITRf (m²·K/W)</span>
+                <span class="metric__value" data-metric="ITRf">0.00</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="forward-radar"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-inverse">
+        <div class="panel__grid">
+          <div class="card">
+            <h2>Target Performance</h2>
+            <p class="muted">Enter targets to generate a structure proposal.</p>
+            <form id="inverse-form" class="form-grid">
+              <label>
+                <span>Target ES (J/g)</span>
+                <input type="number" step="0.1" name="target_deltaH" value="175" />
+              </label>
+              <label>
+                <span>Target TC (W/(m·K))</span>
+                <input type="number" step="0.01" name="target_TC" value="7.5" />
+              </label>
+              <label>
+                <span>Target EC (S/m)</span>
+                <input type="number" step="0.01" name="target_EC" value="0.32" />
+              </label>
+              <label>
+                <span>Phase Constraint</span>
+                <select name="phase_constraint">
+                  <option value="any">Any</option>
+                  <option value="am" selected>am</option>
+                  <option value="gamma">gamma</option>
+                  <option value="theta">theta</option>
+                  <option value="alpha">alpha</option>
+                </select>
+              </label>
+              <label>
+                <span>Search Intensity</span>
+                <input type="range" min="200" max="2000" value="1100" name="search" />
+              </label>
+              <button class="btn btn--primary" type="submit">Generate</button>
+            </form>
+            <div id="inverse-progress" class="progress">
+              <div class="progress__header">
+                <span>Optimizing with NSGA-II...</span>
+                <span id="progress-text">0%</span>
+              </div>
+              <div class="progress__track">
+                <div class="progress__fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Proposed Structure</h2>
+            <div class="structure-grid" id="inverse-structure">
+              <div class="structure">
+                <span class="structure__label">n</span>
+                <span class="structure__value" data-structure="n">-</span>
+              </div>
+              <div class="structure">
+                <span class="structure__label">Vf</span>
+                <span class="structure__value" data-structure="Vf">-</span>
+              </div>
+              <div class="structure">
+                <span class="structure__label">t (nm)</span>
+                <span class="structure__value" data-structure="t">-</span>
+              </div>
+              <div class="structure">
+                <span class="structure__label">Phase</span>
+                <span class="structure__value" data-structure="Phase">-</span>
+              </div>
+              <div class="structure">
+                <span class="structure__label">ER</span>
+                <span class="structure__value" data-structure="ER">-</span>
+              </div>
+            </div>
+            <div class="recommend">
+              <h3>Matched Result</h3>
+              <p id="inverse-note">Run inverse design to see results.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-insight">
+        <div class="panel__grid">
+          <div class="card">
+            <h2>Model Summary</h2>
+            <p class="muted">Loaded from enhanced_models_output/metrics.json</p>
+            <div class="insight-list" id="metrics-list"></div>
+          </div>
+          <div class="card">
+            <h2>Prediction vs Actual</h2>
+            <div class="select-row">
+              <span class="muted">Dataset</span>
+              <select id="metric-select">
+                <option value="deltaH" selected>ES</option>
+                <option value="TC">TC</option>
+                <option value="EC">EC</option>
+                <option value="ITRm">ITRm</option>
+                <option value="ITRf">ITRf</option>
+              </select>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="pred-scatter"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>PHICS Studio · Temperature-Control Materials</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
+
+

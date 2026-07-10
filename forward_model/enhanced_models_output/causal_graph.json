@@ -1,0 +1,58 @@
+{
+  "deltaH": {
+    "inputs": [
+      "n",
+      "Vf"
+    ],
+    "outputs": [
+      "deltaH"
+    ],
+    "data_sheet": "CnH(2n+2)-Vf-deltaH",
+    "use_log_transform": false
+  },
+  "EC": {
+    "inputs": [
+      "Vf",
+      "ER"
+    ],
+    "outputs": [
+      "EC"
+    ],
+    "data_sheet": "Vf-ER-EC",
+    "use_log_transform": true
+  },
+  "ITRm": {
+    "inputs": [
+      "t",
+      "Phase"
+    ],
+    "outputs": [
+      "ITRm"
+    ],
+    "data_sheet": "t-Phase-ITRm",
+    "use_log_transform": false
+  },
+  "ITRf": {
+    "inputs": [
+      "t",
+      "Phase"
+    ],
+    "outputs": [
+      "ITRf"
+    ],
+    "data_sheet": "t-Phase-ITRf",
+    "use_log_transform": false
+  },
+  "TC": {
+    "inputs": [
+      "Vf",
+      "ITRm",
+      "ITRf"
+    ],
+    "outputs": [
+      "TC"
+    ],
+    "data_sheet": "Vf-ITRm-ITRf-TC",
+    "use_log_transform": false
+  }
+}

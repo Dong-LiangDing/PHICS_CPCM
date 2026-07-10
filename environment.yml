@@ -1,0 +1,16 @@
+name: phics-web-demo
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.7.6
+  - numpy=1.21.6
+  - pandas=1.3.5
+  - scipy=1.7.3
+  - scikit-learn=1.0.2
+  - joblib=1.3.2
+  - pip
+  - pip:
+      - xgboost==1.6.2
+      - lightgbm==4.1.0
+      - requests==2.31.0

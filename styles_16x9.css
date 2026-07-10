@@ -1,0 +1,56 @@
+﻿@import url("./styles.css");
+
+body.page-16x9 {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: auto;
+}
+
+body.page-16x9 .stage-16x9 {
+  width: min(96vw, 1600px);
+  aspect-ratio: 16 / 9;
+  overflow: auto;
+  position: relative;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 12, 18, 0.42);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+body.page-16x9 .hero {
+  padding: 40px 4vw 20px;
+}
+
+body.page-16x9 .main {
+  padding: 0 4vw 32px;
+}
+
+body.page-16x9 .footer {
+  padding: 20px 4vw 28px;
+}
+
+body.page-16x9 .panel__grid {
+  grid-template-columns: 1.05fr 1fr;
+}
+
+body.page-16x9 .card {
+  min-height: 100%;
+}
+
+body.page-16x9 .chart-wrap canvas {
+  max-height: 300px;
+}
+
+@media (max-width: 1280px) {
+  body.page-16x9 .stage-16x9 {
+    aspect-ratio: auto;
+  }
+
+  body.page-16x9 .panel__grid {
+    grid-template-columns: 1fr;
+  }
+}

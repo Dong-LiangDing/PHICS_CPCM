@@ -1,0 +1,52 @@
+{
+  "deltaH": {
+    "test": {
+      "rmse": 4.618128218271656,
+      "mae": 3.947873868814541,
+      "r2": 0.9966557439841958
+    },
+    "train_samples": 192,
+    "test_samples": 48,
+    "selected_model": "StackingEnsemble"
+  },
+  "EC": {
+    "test": {
+      "rmse": 89.72701690286303,
+      "mae": 45.54144140152424,
+      "r2": 0.9999417753327455
+    },
+    "train_samples": 2052,
+    "test_samples": 513,
+    "selected_model": "ExtraTrees_EC"
+  },
+  "ITRm": {
+    "test": {
+      "rmse": 0.0045611988717614675,
+      "mae": 0.0029280380868777376,
+      "r2": 0.9962713213049887
+    },
+    "train_samples": 20,
+    "test_samples": 20,
+    "selected_model": "GP_ITRm_Matern"
+  },
+  "ITRf": {
+    "test": {
+      "rmse": 0.00641881408788816,
+      "mae": 0.004444454387873975,
+      "r2": 0.9946225198322866
+    },
+    "train_samples": 20,
+    "test_samples": 20,
+    "selected_model": "GP_ITRf_Matern"
+  },
+  "TC": {
+    "test": {
+      "rmse": 0.015441657272952037,
+      "mae": 0.01050285403231284,
+      "r2": 0.9999751176759291
+    },
+    "train_samples": 3072,
+    "test_samples": 768,
+    "selected_model": "StackingEnsemble"
+  }
+}
